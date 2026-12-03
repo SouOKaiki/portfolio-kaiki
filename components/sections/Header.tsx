@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
+import { openContactForm } from "@/components/sections/Contact";
 
 const NAV_LINKS = [
   { key: "nav.portfolio" as const, href: "#portfolio" },
@@ -65,6 +66,10 @@ export function Header() {
           <LanguageSwitcher />
           <Link
             href="#contato"
+            onClick={(e) => {
+              e.preventDefault();
+              openContactForm();
+            }}
             className="rounded-md bg-brand-gradient px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white shadow-[0_4px_18px_rgba(141,80,254,0.35)] transition-all duration-300 ease-smooth hover:-translate-y-px hover:shadow-glow-lg"
           >
             {t("nav.contact")}
@@ -100,7 +105,13 @@ export function Header() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      setOpen(false);
+                      if (l.href === "#contato") {
+                        e.preventDefault();
+                        openContactForm();
+                      }
+                    }}
                     className="rounded-md px-4 py-3 text-[14px] font-semibold uppercase tracking-[0.1em] text-dim transition hover:bg-white/[0.04] hover:text-body"
                   >
                     {t(l.key)}

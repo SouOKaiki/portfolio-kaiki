@@ -34,12 +34,10 @@ export const dict = {
       "Edição, mixagem e masterização. Workflow rápido e plugins de áudio profissionais.",
     "equipment.room.title": "Home studio tratado",
     "equipment.room.desc":
-      "Cabine com tratamento acústico — sem reflexões, ruído de fundo ou eco indesejado.",
+      "Cabine com tratamento acústico, sem reflexões, ruído de fundo ou eco indesejado.",
 
     "portfolio.tag": "Meus trabalhos",
-    "portfolio.title": "Trabalhos que ganharam voz",
-    "portfolio.desc":
-      "Uma seleção de projetos — com foco em animação e games. Toque num pôster para assistir.",
+    "portfolio.title": "Contam com minha voz",
     "portfolio.watch": "Assistir",
     "portfolio.openLink": "Abrir link",
     "portfolio.openNewTab": "Abrir em nova aba",
@@ -68,6 +66,19 @@ export const dict = {
       "Limpeza, equalização, tratamento e masterização. Entrego o áudio finalizado, pronto pra publicar.",
 
     "contact.cta": "Falar comigo",
+    "contact.formTitle": "Vamos conversar",
+    "contact.formSubtitle": "Me conta o que você precisa. Respondo rápido.",
+    "contact.name": "Nome",
+    "contact.email": "E-mail",
+    "contact.subject": "Assunto",
+    "contact.message": "Mensagem",
+    "contact.messagePh": "Conte um pouco sobre o seu projeto...",
+    "contact.submit": "Enviar mensagem",
+    "contact.sending": "Enviando...",
+    "contact.success": "Mensagem enviada! Em breve eu respondo.",
+    "contact.error": "Não foi possível enviar. Tente de novo ou use o e-mail abaixo.",
+    "contact.orEmail": "Ou escreva direto para",
+    "contact.close": "Fechar",
     "footer.tagline":
       "Dublagem e voice acting para jogos, animações e animes. Cada história merece a voz certa.",
     "footer.contact": "Contato",
@@ -98,12 +109,10 @@ export const dict = {
       "Editing, mixing and mastering. Fast workflow and professional audio plugins.",
     "equipment.room.title": "Treated home studio",
     "equipment.room.desc":
-      "Acoustically treated booth — no reflections, background noise or unwanted echo.",
+      "Acoustically treated booth, with no reflections, background noise or unwanted echo.",
 
     "portfolio.tag": "My work",
-    "portfolio.title": "Work that found its voice",
-    "portfolio.desc":
-      "A selection of projects — focused on animation and games. Tap a poster to watch.",
+    "portfolio.title": "Featuring my voice",
     "portfolio.watch": "Watch",
     "portfolio.openLink": "Open link",
     "portfolio.openNewTab": "Open in new tab",
@@ -132,6 +141,19 @@ export const dict = {
       "Cleanup, EQ, treatment and mastering. I deliver finished audio, ready to publish.",
 
     "contact.cta": "Get in touch",
+    "contact.formTitle": "Let’s talk",
+    "contact.formSubtitle": "Tell me what you need. I reply fast.",
+    "contact.name": "Name",
+    "contact.email": "Email",
+    "contact.subject": "Subject",
+    "contact.message": "Message",
+    "contact.messagePh": "Tell me a bit about your project...",
+    "contact.submit": "Send message",
+    "contact.sending": "Sending...",
+    "contact.success": "Message sent! I will get back to you soon.",
+    "contact.error": "Could not send. Please try again or use the email below.",
+    "contact.orEmail": "Or write directly to",
+    "contact.close": "Close",
     "footer.tagline":
       "Dubbing and voice acting for games, animation and anime. Every story deserves the right voice.",
     "footer.contact": "Contact",

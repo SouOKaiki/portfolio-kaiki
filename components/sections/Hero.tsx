@@ -73,7 +73,8 @@ export function Hero({ content }: { content: SiteContent }) {
           className="max-w-[900px] font-display text-[clamp(2.3rem,6vw,4.5rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em]"
         >
           {lead}{" "}
-          <span className="text-brand-gradient-animated italic">{highlight}</span>
+          {/* pr: o itálico "sai" da caixa do texto e o gradiente cortava a última letra */}
+          <span className="text-brand-gradient-animated italic pr-[0.15em]">{highlight}</span>
         </motion.h1>
 
         <motion.p

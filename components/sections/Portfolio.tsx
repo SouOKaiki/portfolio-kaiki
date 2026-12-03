@@ -201,7 +201,6 @@ export function Portfolio({ items }: { items: PortfolioItem[] }) {
       <SectionHeader
         tag={t("portfolio.tag")}
         title={t("portfolio.title")}
-        description={t("portfolio.desc")}
       />
 
       <div className="relative">

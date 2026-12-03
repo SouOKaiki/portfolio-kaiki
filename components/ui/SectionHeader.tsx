@@ -13,7 +13,9 @@ export function SectionHeader({ tag, title, description }: SectionHeaderProps) {
         <span className="h-0.5 w-[30px] bg-pink" />
         {tag}
       </div>
-      <h2 className="mb-[18px] max-w-[760px] font-display text-[clamp(2.1rem,4.5vw,3rem)] font-semibold uppercase leading-[1.05] tracking-[-0.01em]">
+      <h2
+        className={`${description ? "mb-[18px]" : "mb-12"} max-w-[760px] font-display text-[clamp(2.1rem,4.5vw,3rem)] font-semibold uppercase leading-[1.05] tracking-[-0.01em]`}
+      >
         {title}
       </h2>
       {description && (
