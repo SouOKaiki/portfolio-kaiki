@@ -1,17 +1,24 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { Plus, Trash2, Save, AlertCircle } from "lucide-react";
-import { Field, Input, PrimaryButton, GhostButton } from "@/components/admin/Form";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence } from "framer-motion";
+import { Plus, Pencil, Trash2, Loader2 } from "lucide-react";
+import { Field, Input, Select, GhostButton } from "@/components/admin/Form";
 import { LocalizedField } from "@/components/admin/LocalizedField";
 import { UploadField } from "@/components/admin/UploadField";
-import { savePortfolioItem, deletePortfolioItem } from "@/app/admin/actions";
+import { AdminModal } from "@/components/admin/Modal";
+import { SortableList, ListRow } from "@/components/admin/SortableList";
+import { PageHeader, AdminCard, IconButton, ErrorBox } from "@/components/admin/ui";
+import {
+  savePortfolioItem,
+  deletePortfolioItem,
+  reorderItems,
+} from "@/app/admin/actions";
 import { findMissing } from "@/lib/localize";
-import type { RawPortfolioItem } from "@/lib/types";
+import type { RawPortfolioItem, PortfolioCategory } from "@/lib/types";
 
-type Row = RawPortfolioItem & { _new?: boolean };
-
-const CATEGORIES = [
+const CATEGORIES: PortfolioCategory[] = [
   "Animação",
   "Anime",
   "Games",
@@ -20,151 +27,214 @@ const CATEGORIES = [
   "Documentário",
 ];
 
-export function PortfolioEditor({ initial }: { initial: RawPortfolioItem[] }) {
-  const [rows, setRows] = useState<Row[]>(initial);
+function emptyItem(order: number): RawPortfolioItem {
+  return {
+    id: "",
+    title: { pt: "", en: "" },
+    category: "Animação",
+    role: { pt: "", en: "" },
+    posterGradient: "linear-gradient(135deg,#3a0a2a,#7a1145)",
+    order,
+  };
+}
+
+export function PortfolioManager({ initial }: { initial: RawPortfolioItem[] }) {
+  const router = useRouter();
+  const [items, setItems] = useState(initial);
+  const [draft, setDraft] = useState<RawPortfolioItem | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  // Guarda quais linhas tiveram tentativa de salvar com campo faltando.
-  const [invalid, setInvalid] = useState<Record<string, string[]>>({});
 
-  function update(i: number, patch: Partial<Row>) {
-    const next = [...rows];
-    next[i] = { ...next[i], ...patch };
-    setRows(next);
+  useEffect(() => setItems(initial), [initial]);
+
+  const isNew = draft !== null && !draft.id;
+
+  function close() {
+    setDraft(null);
+    setShowErrors(false);
+    setError(null);
   }
 
-  function addRow() {
-    setRows([
-      ...rows,
-      {
-        id: `new-${Date.now()}`,
-        title: { pt: "", en: "" },
-        category: "Animação",
-        role: { pt: "", en: "" },
-        posterGradient: "linear-gradient(135deg,#3a0a2a,#7a1145)",
-        order: rows.length + 1,
-        _new: true,
-      },
-    ]);
-  }
-
-  function save(row: Row) {
-    // Validação: PT e EN obrigatórios em título e função.
-    const missing = findMissing([
-      { label: "Título", value: row.title },
-      { label: "Função / descrição", value: row.role },
-    ]);
-    if (missing.length) {
-      setInvalid((m) => ({ ...m, [row.id]: missing }));
-      return;
-    }
-    setInvalid((m) => ({ ...m, [row.id]: [] }));
+  function handleReorder(ids: string[]) {
+    const map = new Map(items.map((i) => [i.id, i]));
+    setItems(ids.map((id) => map.get(id)!).filter(Boolean));
     start(async () => {
-      await savePortfolioItem({
-        id: row._new ? undefined : row.id,
-        title: row.title,
-        category: row.category,
-        role: row.role,
-        video_url: row.videoUrl ?? null,
-        poster_url: row.posterUrl ?? null,
-        poster_gradient: row.posterGradient,
-        sort_order: row.order,
-      });
+      const r = await reorderItems("portfolio_items", ids);
+      if (!r.ok) {
+        alert("Erro ao salvar a ordem: " + r.error);
+        router.refresh();
+      }
     });
   }
 
-  function remove(row: Row, i: number) {
-    if (row._new) {
-      setRows(rows.filter((_, idx) => idx !== i));
+  function save() {
+    if (!draft) return;
+    const missing = findMissing([
+      { label: "Título", value: draft.title },
+      { label: "Função / descrição", value: draft.role },
+    ]);
+    if (missing.length) {
+      setShowErrors(true);
+      setError(`Preencha PT e EN em: ${missing.join(", ")}.`);
       return;
     }
-    if (!confirm(`Remover "${row.title.pt}"?`)) return;
+    setError(null);
     start(async () => {
-      await deletePortfolioItem(row.id);
-      setRows(rows.filter((_, idx) => idx !== i));
+      try {
+        await savePortfolioItem({
+          id: draft.id || undefined,
+          title: draft.title,
+          category: draft.category,
+          role: draft.role,
+          video_url: draft.videoUrl || null,
+          poster_url: draft.posterUrl || null,
+          poster_gradient: draft.posterGradient,
+          sort_order: draft.order,
+        });
+        close();
+        router.refresh();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Erro ao salvar.");
+      }
+    });
+  }
+
+  function remove(item: RawPortfolioItem) {
+    if (!confirm(`Remover "${item.title.pt}"? Esta ação não pode ser desfeita.`)) return;
+    start(async () => {
+      try {
+        await deletePortfolioItem(item.id);
+        router.refresh();
+      } catch (e) {
+        alert(e instanceof Error ? e.message : "Erro ao remover.");
+      }
     });
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      {rows.map((row, i) => {
-        const rowErrors = invalid[row.id] ?? [];
-        const hasErrors = rowErrors.length > 0;
-        return (
-          <div key={row.id} className="glass-card flex flex-col gap-4 p-6">
-            <LocalizedField
-              label="Título"
-              value={row.title}
-              onChange={(v) => update(i, { title: v })}
-              showErrors={hasErrors}
-            />
-            <LocalizedField
-              label="Função / descrição"
-              value={row.role}
-              onChange={(v) => update(i, { role: v })}
-              showErrors={hasErrors}
-            />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="max-w-5xl">
+      <PageHeader
+        title="Portfólio"
+        description="Gerencie os trabalhos exibidos no site."
+        action={
+          <button
+            type="button"
+            onClick={() => setDraft(emptyItem(items.length + 1))}
+            className="btn-glow"
+          >
+            <Plus className="h-4 w-4" /> Novo trabalho
+          </button>
+        }
+      />
+
+      {items.length === 0 ? (
+        <AdminCard className="py-12 text-center">
+          <p className="text-sm text-dim">
+            Nenhum trabalho ainda. Clique em &quot;Novo trabalho&quot; para começar.
+          </p>
+        </AdminCard>
+      ) : (
+        <>
+          <p className="mb-3 text-xs text-dim">
+            Arraste pelo ícone ⠿ para reordenar. A ordem é salva automaticamente.
+          </p>
+          <SortableList
+            items={items}
+            onReorder={handleReorder}
+            renderItem={(item) => (
+              <ListRow>
+                <div
+                  className="relative h-14 w-10 flex-shrink-0 overflow-hidden rounded-md border border-line"
+                  style={{ background: item.posterGradient }}
+                >
+                  {item.posterUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.posterUrl} alt="" className="h-full w-full object-cover" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{item.title.pt || "(sem título)"}</p>
+                  <p className="truncate text-xs text-dim">
+                    {item.category}
+                    {item.role.pt && ` · ${item.role.pt}`}
+                  </p>
+                </div>
+                <IconButton onClick={() => setDraft(item)} aria-label="Editar">
+                  <Pencil className="h-4 w-4" />
+                </IconButton>
+                <IconButton danger onClick={() => remove(item)} disabled={pending} aria-label="Remover">
+                  <Trash2 className="h-4 w-4" />
+                </IconButton>
+              </ListRow>
+            )}
+          />
+        </>
+      )}
+
+      <AnimatePresence>
+        {draft && (
+          <AdminModal wide onClose={close} title={isNew ? "Novo trabalho" : "Editar trabalho"}>
+            <div className="space-y-4">
+              <LocalizedField
+                label="Título"
+                value={draft.title}
+                onChange={(v) => setDraft({ ...draft, title: v })}
+                showErrors={showErrors}
+              />
+              <LocalizedField
+                label="Função / descrição"
+                value={draft.role}
+                onChange={(v) => setDraft({ ...draft, role: v })}
+                showErrors={showErrors}
+              />
               <Field label="Categoria">
-                <select
-                  value={row.category}
+                <Select
+                  value={draft.category}
                   onChange={(e) =>
-                    update(i, {
-                      category: e.target.value as RawPortfolioItem["category"],
-                    })
+                    setDraft({ ...draft, category: e.target.value as PortfolioCategory })
                   }
-                  className="w-full rounded-xl border border-line bg-glass px-4 py-2.5 text-[14.5px] text-body outline-none focus:border-purple"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c} className="bg-ink-900">
                       {c}
                     </option>
                   ))}
-                </select>
+                </Select>
               </Field>
-              <Field label="Link do vídeo (YouTube, Vimeo, Drive...)">
+              <Field label="Link do vídeo" hint="YouTube, Vimeo, Drive...">
                 <Input
-                  value={row.videoUrl ?? ""}
-                  onChange={(e) => update(i, { videoUrl: e.target.value })}
+                  value={draft.videoUrl ?? ""}
+                  onChange={(e) => setDraft({ ...draft, videoUrl: e.target.value })}
                   placeholder="https://..."
                 />
               </Field>
               <UploadField
-                label="Pôster (imagem 2:3)"
+                label="Pôster"
+                hint="Imagem em pé (2:3)"
                 accept="image/*"
-                value={row.posterUrl}
-                onUploaded={(url) => update(i, { posterUrl: url })}
+                value={draft.posterUrl}
+                onUploaded={(url) => setDraft({ ...draft, posterUrl: url })}
               />
-              <Field label="Ordem">
-                <Input
-                  type="number"
-                  value={row.order}
-                  onChange={(e) => update(i, { order: Number(e.target.value) })}
-                />
-              </Field>
-            </div>
 
-            {hasErrors && (
-              <div className="flex items-center gap-2 rounded-xl border border-pink/40 bg-pink/10 px-4 py-2.5 text-[13px] text-pink">
-                <AlertCircle size={15} />
-                Preencha PT e EN em: {rowErrors.join(", ")}.
+              {error && <ErrorBox>{error}</ErrorBox>}
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={save}
+                  disabled={pending}
+                  className="btn-glow flex-1 justify-center disabled:opacity-50"
+                >
+                  {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {isNew ? "Criar trabalho" : "Salvar alterações"}
+                </button>
+                <GhostButton onClick={close}>Cancelar</GhostButton>
               </div>
-            )}
-
-            <div className="flex gap-3">
-              <PrimaryButton onClick={() => save(row)} disabled={pending}>
-                <Save size={15} /> Salvar
-              </PrimaryButton>
-              <GhostButton onClick={() => remove(row, i)} disabled={pending}>
-                <Trash2 size={15} /> Remover
-              </GhostButton>
             </div>
-          </div>
-        );
-      })}
-
-      <GhostButton onClick={addRow}>
-        <Plus size={16} /> Adicionar trabalho
-      </GhostButton>
+          </AdminModal>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

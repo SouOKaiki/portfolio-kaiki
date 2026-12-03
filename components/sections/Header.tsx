@@ -32,7 +32,7 @@ export function Header() {
     <nav
       className={cn(
         "fixed inset-x-0 top-0 z-[100] transition-all duration-400 ease-smooth",
-        scrolled && "border-b border-line bg-ink/60 backdrop-blur-xl"
+        scrolled && "bg-ink/85"
       )}
     >
       {/* grid de 3 colunas: símbolo à esquerda, abas centralizadas, contato à direita */}
@@ -48,12 +48,12 @@ export function Header() {
         <div />
 
         {/* Links desktop — centralizados */}
-        <div className="hidden items-center gap-1.5 justify-self-center md:flex">
+        <div className="hidden items-center gap-7 justify-self-center md:flex">
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-[10px] px-4 py-[9px] text-[14.5px] font-medium text-dim transition-all duration-300 ease-smooth hover:bg-glass hover:text-body"
+              className="py-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-dim transition-colors duration-300 hover:text-body"
             >
               {t(l.key)}
             </Link>
@@ -65,7 +65,7 @@ export function Header() {
           <LanguageSwitcher />
           <Link
             href="#contato"
-            className="rounded-[10px] bg-brand-gradient px-5 py-2.5 text-[14.5px] font-medium text-white shadow-[0_4px_18px_rgba(141,80,254,0.35)] transition-all duration-300 ease-smooth hover:-translate-y-px hover:shadow-glow-lg"
+            className="rounded-md bg-brand-gradient px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white shadow-[0_4px_18px_rgba(141,80,254,0.35)] transition-all duration-300 ease-smooth hover:-translate-y-px hover:shadow-glow-lg"
           >
             {t("nav.contact")}
           </Link>
@@ -77,7 +77,7 @@ export function Header() {
           <button
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-[42px] w-[42px] place-items-center rounded-[11px] border border-line text-body"
+            className="grid h-[42px] w-[42px] place-items-center rounded-md border border-line text-body"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -92,7 +92,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-line bg-ink/90 backdrop-blur-xl md:hidden"
+            className="overflow-hidden bg-ink/90 md:hidden"
           >
             <div className="flex flex-col gap-1 px-7 py-4">
               {[...NAV_LINKS, { key: "nav.contact" as const, href: "#contato" }].map(
@@ -101,7 +101,7 @@ export function Header() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-[10px] px-4 py-3 font-medium text-dim transition hover:bg-glass hover:text-body"
+                    className="rounded-md px-4 py-3 text-[14px] font-semibold uppercase tracking-[0.1em] text-dim transition hover:bg-white/[0.04] hover:text-body"
                   >
                     {t(l.key)}
                   </Link>

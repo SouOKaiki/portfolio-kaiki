@@ -70,15 +70,15 @@ export function Hero({ content }: { content: SiteContent }) {
 
         <motion.h1
           variants={item}
-          className="max-w-[820px] font-display text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[1.05] tracking-[-1.5px]"
+          className="max-w-[900px] font-display text-[clamp(2.3rem,6vw,4.5rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em]"
         >
           {lead}{" "}
-          <span className="text-brand-gradient-animated">{highlight}</span>
+          <span className="text-brand-gradient-animated italic">{highlight}</span>
         </motion.h1>
 
         <motion.p
           variants={item}
-          className="mt-7 max-w-[560px] text-[clamp(1.05rem,2vw,1.25rem)] font-light leading-relaxed text-dim"
+          className="mt-7 max-w-[560px] text-[15px] leading-relaxed text-dim md:text-[16px]"
         >
           {hero.subtitle}
         </motion.p>
@@ -105,10 +105,10 @@ export function Hero({ content }: { content: SiteContent }) {
         >
           {stats.map((s) => (
             <div key={s.label}>
-              <div className="text-brand-gradient font-display text-[2.1rem] font-bold">
+              <div className="text-brand-gradient font-display text-[2.1rem] font-semibold">
                 {s.value}
               </div>
-              <div className="text-[13px] uppercase tracking-[1.5px] text-faint">
+              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-faint">
                 {s.label}
               </div>
             </div>

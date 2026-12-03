@@ -35,7 +35,7 @@ function Card({ idx, Icon, title, desc }: {
       {/* Linha superior que cresce no hover (igual aos cards de Serviços) */}
       <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 ease-smooth group-hover:scale-x-100" />
 
-      <div className="mb-[22px] grid h-14 w-14 place-items-center rounded-2xl border border-line-strong bg-gradient-to-br from-pink/15 to-purple/15 text-pink">
+      <div className="mb-[22px] grid h-14 w-14 place-items-center rounded-md border border-line-strong bg-gradient-to-br from-pink/15 to-purple/15 text-pink">
         <Icon size={26} />
       </div>
       <h3 className="mb-3 font-display text-[1.3rem] font-semibold">{title}</h3>

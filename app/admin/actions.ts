@@ -13,7 +13,28 @@ async function db() {
 
 function refresh() {
   revalidatePath("/");
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
+}
+
+// ---------------- Reordenar (arrastar na lista) ----------------
+// Recebe os ids na nova ordem e grava sort_order = 1, 2, 3...
+const REORDER_TABLES = ["portfolio_items", "voice_samples", "clients"] as const;
+
+export async function reorderItems(
+  table: (typeof REORDER_TABLES)[number],
+  orderedIds: string[]
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!REORDER_TABLES.includes(table)) return { ok: false, error: "Tabela inválida" };
+  const supabase = await db();
+  const results = await Promise.all(
+    orderedIds.map((id, i) =>
+      supabase.from(table).update({ sort_order: i + 1 }).eq("id", id)
+    )
+  );
+  const failed = results.find((r) => r.error);
+  if (failed?.error) return { ok: false, error: failed.error.message };
+  refresh();
+  return { ok: true };
 }
 
 // ---------------- Upload de arquivo ----------------

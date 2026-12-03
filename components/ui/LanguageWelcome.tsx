@@ -44,7 +44,7 @@ function Modal({ onChoose }: { onChoose: (l: Lang) => void }) {
       >
         <span className="pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-purple/30 blur-3xl" />
 
-        <h2 className="relative mb-1 font-display text-[1.5rem] font-bold tracking-[-0.5px]">
+        <h2 className="relative mb-1 font-display text-[1.5rem] font-semibold tracking-[-0.01em]">
           Escolha seu idioma
         </h2>
         <p className="relative mb-7 text-[14px] font-light text-dim">
@@ -54,13 +54,13 @@ function Modal({ onChoose }: { onChoose: (l: Lang) => void }) {
         <div className="relative flex flex-col gap-3">
           <button
             onClick={() => onChoose("pt")}
-            className="flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-3.5 font-medium text-white transition hover:shadow-glow-lg"
+            className="flex items-center justify-center gap-2 rounded-md bg-brand-gradient px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition hover:shadow-glow-lg"
           >
             🇧🇷 Português
           </button>
           <button
             onClick={() => onChoose("en")}
-            className="flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-glass px-5 py-3.5 font-medium text-body transition hover:bg-glass-strong"
+            className="flex items-center justify-center gap-2 rounded-md border border-line-strong bg-glass px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-body transition hover:bg-glass-strong"
           >
             🇺🇸 English
           </button>

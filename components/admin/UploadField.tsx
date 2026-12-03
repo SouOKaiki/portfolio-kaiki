@@ -9,15 +9,11 @@ interface UploadFieldProps {
   accept: string; // "image/*" | "audio/*"
   value?: string;
   onUploaded: (url: string) => void;
+  hint?: string;
 }
 
 // Faz upload para o bucket "media" e devolve a URL pública via onUploaded.
-export function UploadField({
-  label,
-  accept,
-  value,
-  onUploaded,
-}: UploadFieldProps) {
+export function UploadField({ label, accept, value, onUploaded, hint }: UploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
 
@@ -42,9 +38,9 @@ export function UploadField({
   const isImage = accept.startsWith("image");
 
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-[13px] text-dim">{label}</span>
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col">
+      <span className="mb-1.5 block text-xs uppercase tracking-wider text-dim">{label}</span>
+      <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2.5">
         {value && isImage && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -53,20 +49,18 @@ export function UploadField({
             className="h-12 w-12 rounded-lg border border-line object-cover"
           />
         )}
-        {value && !isImage && (
-          <audio src={value} controls className="h-9 max-w-[200px]" />
-        )}
+        {value && !isImage && <audio src={value} controls className="h-9 min-w-0 max-w-[220px]" />}
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-xl border border-line bg-glass px-4 py-2.5 text-[13.5px] text-body transition hover:bg-glass-strong"
+          className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-xs uppercase tracking-wider text-body transition-colors hover:bg-white/[0.08]"
         >
           {state === "loading" ? (
-            <Loader2 size={15} className="animate-spin" />
+            <Loader2 size={14} className="animate-spin" />
           ) : state === "done" ? (
-            <Check size={15} className="text-green-400" />
+            <Check size={14} className="text-green-400" />
           ) : (
-            <Upload size={15} />
+            <Upload size={14} />
           )}
           {value ? "Trocar arquivo" : "Enviar arquivo"}
         </button>
@@ -81,6 +75,7 @@ export function UploadField({
           }}
         />
       </div>
+      {hint && <span className="mt-1 block text-[11px] text-dim/70">{hint}</span>}
     </div>
   );
 }

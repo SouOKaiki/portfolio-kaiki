@@ -11,7 +11,7 @@ interface LogoProps {
 export function Logo({ href = "#top", showText = false }: LogoProps) {
   return (
     <Link href={href} className="flex cursor-pointer items-center gap-[11px]">
-      <span className="relative grid h-[40px] w-[40px] flex-shrink-0 place-items-center rounded-[12px] bg-brand-gradient shadow-glow">
+      <span className="relative grid h-[40px] w-[40px] flex-shrink-0 place-items-center rounded-md bg-brand-gradient shadow-glow">
         <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
           <path
             d="M3 12h2l2-7 3 14 3-11 2 6h6"

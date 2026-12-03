@@ -15,8 +15,8 @@ const config: Config = {
         gold: "#ffde59",
         ink: {
           DEFAULT: "#0a0a0a",
-          900: "#0e0d12",
-          800: "#16141c",
+          900: "#121214",
+          800: "#18181b",
         },
         // Superfícies de vidro
         glass: {
@@ -27,16 +27,24 @@ const config: Config = {
           DEFAULT: "rgba(255,255,255,0.08)",
           strong: "rgba(255,255,255,0.14)",
         },
-        body: "#f5f4f7",
-        dim: "#a5a2b0",
-        faint: "#6f6c7a",
+        body: "#f4f4f5",
+        dim: "#a1a1aa",
+        faint: "#71717a",
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
         body: ["var(--font-body)", "sans-serif"],
       },
+      // Cantos bem menos arredondados, igual ao site da Tokaira
       borderRadius: {
-        xl2: "20px",
+        sm: "3px",
+        DEFAULT: "4px",
+        md: "5px",
+        lg: "6px",
+        xl: "8px",
+        "2xl": "10px",
+        "3xl": "12px",
+        xl2: "10px",
       },
       backgroundImage: {
         "brand-gradient":

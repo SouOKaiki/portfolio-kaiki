@@ -1,156 +1,237 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { Plus, Trash2, Save, AlertCircle } from "lucide-react";
-import { Field, Input, PrimaryButton, GhostButton } from "@/components/admin/Form";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence } from "framer-motion";
+import { Plus, Pencil, Trash2, Loader2 } from "lucide-react";
+import { Field, Input, GhostButton } from "@/components/admin/Form";
 import { LocalizedField } from "@/components/admin/LocalizedField";
 import { UploadField } from "@/components/admin/UploadField";
-import { saveVoiceSample, deleteVoiceSample } from "@/app/admin/actions";
+import { AdminModal } from "@/components/admin/Modal";
+import { SortableList, ListRow } from "@/components/admin/SortableList";
+import { PageHeader, AdminCard, IconButton, ErrorBox } from "@/components/admin/ui";
+import {
+  saveVoiceSample,
+  deleteVoiceSample,
+  reorderItems,
+} from "@/app/admin/actions";
 import { findMissing } from "@/lib/localize";
 import type { RawVoiceSample } from "@/lib/types";
 
-type Row = RawVoiceSample & { _new?: boolean };
+function emptyVoice(order: number): RawVoiceSample {
+  return {
+    id: "",
+    character: { pt: "", en: "" },
+    specialty: { pt: "", en: "" },
+    avatarGradient: "linear-gradient(135deg,#fd0757,#8d50fe)",
+    initials: "",
+    durationLabel: "0:00",
+    order,
+  };
+}
 
-export function VoicesEditor({ initial }: { initial: RawVoiceSample[] }) {
-  const [rows, setRows] = useState<Row[]>(initial);
+export function VoicesManager({ initial }: { initial: RawVoiceSample[] }) {
+  const router = useRouter();
+  const [items, setItems] = useState(initial);
+  const [draft, setDraft] = useState<RawVoiceSample | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const [invalid, setInvalid] = useState<Record<string, string[]>>({});
 
-  function update(i: number, patch: Partial<Row>) {
-    const next = [...rows];
-    next[i] = { ...next[i], ...patch };
-    setRows(next);
+  useEffect(() => setItems(initial), [initial]);
+
+  const isNew = draft !== null && !draft.id;
+
+  function close() {
+    setDraft(null);
+    setShowErrors(false);
+    setError(null);
   }
 
-  function addRow() {
-    setRows([
-      ...rows,
-      {
-        id: `new-${Date.now()}`,
-        character: { pt: "", en: "" },
-        specialty: { pt: "", en: "" },
-        avatarGradient: "linear-gradient(135deg,#fd0757,#8d50fe)",
-        initials: "",
-        durationLabel: "0:00",
-        order: rows.length + 1,
-        _new: true,
-      },
-    ]);
-  }
-
-  function save(row: Row) {
-    const missing = findMissing([
-      { label: "Personagem", value: row.character },
-      { label: "Especialidade", value: row.specialty },
-    ]);
-    if (missing.length) {
-      setInvalid((m) => ({ ...m, [row.id]: missing }));
-      return;
-    }
-    setInvalid((m) => ({ ...m, [row.id]: [] }));
+  function handleReorder(ids: string[]) {
+    const map = new Map(items.map((i) => [i.id, i]));
+    setItems(ids.map((id) => map.get(id)!).filter(Boolean));
     start(async () => {
-      await saveVoiceSample({
-        id: row._new ? undefined : row.id,
-        character: row.character,
-        specialty: row.specialty,
-        audio_url: row.audioUrl ?? null,
-        photo_url: row.photoUrl ?? null,
-        avatar_gradient: row.avatarGradient,
-        initials: row.initials,
-        duration_label: row.durationLabel,
-        sort_order: row.order,
-      });
+      const r = await reorderItems("voice_samples", ids);
+      if (!r.ok) {
+        alert("Erro ao salvar a ordem: " + r.error);
+        router.refresh();
+      }
     });
   }
 
-  function remove(row: Row, i: number) {
-    if (row._new) {
-      setRows(rows.filter((_, idx) => idx !== i));
+  function save() {
+    if (!draft) return;
+    const missing = findMissing([
+      { label: "Personagem", value: draft.character },
+      { label: "Especialidade", value: draft.specialty },
+    ]);
+    if (missing.length) {
+      setShowErrors(true);
+      setError(`Preencha PT e EN em: ${missing.join(", ")}.`);
       return;
     }
-    if (!confirm(`Remover "${row.character.pt}"?`)) return;
+    setError(null);
     start(async () => {
-      await deleteVoiceSample(row.id);
-      setRows(rows.filter((_, idx) => idx !== i));
+      try {
+        await saveVoiceSample({
+          id: draft.id || undefined,
+          character: draft.character,
+          specialty: draft.specialty,
+          audio_url: draft.audioUrl || null,
+          photo_url: draft.photoUrl || null,
+          avatar_gradient: draft.avatarGradient,
+          initials: draft.initials,
+          duration_label: draft.durationLabel,
+          sort_order: draft.order,
+        });
+        close();
+        router.refresh();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Erro ao salvar.");
+      }
+    });
+  }
+
+  function remove(item: RawVoiceSample) {
+    if (!confirm(`Remover "${item.character.pt}"? Esta ação não pode ser desfeita.`)) return;
+    start(async () => {
+      try {
+        await deleteVoiceSample(item.id);
+        router.refresh();
+      } catch (e) {
+        alert(e instanceof Error ? e.message : "Erro ao remover.");
+      }
     });
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      {rows.map((row, i) => {
-        const rowErrors = invalid[row.id] ?? [];
-        const hasErrors = rowErrors.length > 0;
-        return (
-          <div key={row.id} className="glass-card flex flex-col gap-4 p-6">
-            <LocalizedField
-              label="Personagem / registro"
-              value={row.character}
-              onChange={(v) => update(i, { character: v })}
-              showErrors={hasErrors}
-            />
-            <LocalizedField
-              label="Especialidade (ex.: Grave · Ameaçador)"
-              value={row.specialty}
-              onChange={(v) => update(i, { specialty: v })}
-              showErrors={hasErrors}
-            />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="max-w-5xl">
+      <PageHeader
+        title="Vozes"
+        description="Gerencie seus registros de voz e os áudios de demonstração."
+        action={
+          <button
+            type="button"
+            onClick={() => setDraft(emptyVoice(items.length + 1))}
+            className="btn-glow"
+          >
+            <Plus className="h-4 w-4" /> Nova voz
+          </button>
+        }
+      />
+
+      {items.length === 0 ? (
+        <AdminCard className="py-12 text-center">
+          <p className="text-sm text-dim">
+            Nenhuma voz ainda. Clique em &quot;Nova voz&quot; para começar.
+          </p>
+        </AdminCard>
+      ) : (
+        <>
+          <p className="mb-3 text-xs text-dim">
+            Arraste pelo ícone ⠿ para reordenar. A ordem é salva automaticamente.
+          </p>
+          <SortableList
+            items={items}
+            onReorder={handleReorder}
+            renderItem={(item) => (
+              <ListRow>
+                <div
+                  className="relative grid h-12 w-12 flex-shrink-0 place-items-center overflow-hidden rounded-full font-display text-sm font-semibold text-white"
+                  style={{ background: item.avatarGradient }}
+                >
+                  {item.photoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.photoUrl} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    item.initials
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">
+                    {item.character.pt || "(sem nome)"}
+                  </p>
+                  <p className="truncate text-xs text-dim">
+                    {item.specialty.pt}
+                    {item.durationLabel && ` · ${item.durationLabel}`}
+                    {!item.audioUrl && " · sem áudio"}
+                  </p>
+                </div>
+                <IconButton onClick={() => setDraft(item)} aria-label="Editar">
+                  <Pencil className="h-4 w-4" />
+                </IconButton>
+                <IconButton danger onClick={() => remove(item)} disabled={pending} aria-label="Remover">
+                  <Trash2 className="h-4 w-4" />
+                </IconButton>
+              </ListRow>
+            )}
+          />
+        </>
+      )}
+
+      <AnimatePresence>
+        {draft && (
+          <AdminModal wide onClose={close} title={isNew ? "Nova voz" : "Editar voz"}>
+            <div className="space-y-4">
+              <LocalizedField
+                label="Personagem / registro"
+                value={draft.character}
+                onChange={(v) => setDraft({ ...draft, character: v })}
+                showErrors={showErrors}
+              />
+              <LocalizedField
+                label="Especialidade (ex.: Grave · Ameaçador)"
+                value={draft.specialty}
+                onChange={(v) => setDraft({ ...draft, specialty: v })}
+                showErrors={showErrors}
+              />
               <UploadField
                 label="Áudio do sample"
                 accept="audio/*"
-                value={row.audioUrl}
-                onUploaded={(url) => update(i, { audioUrl: url })}
+                value={draft.audioUrl}
+                onUploaded={(url) => setDraft({ ...draft, audioUrl: url })}
               />
               <UploadField
                 label="Foto / arte (opcional)"
                 accept="image/*"
-                value={row.photoUrl}
-                onUploaded={(url) => update(i, { photoUrl: url })}
+                value={draft.photoUrl}
+                onUploaded={(url) => setDraft({ ...draft, photoUrl: url })}
               />
-              <Field label="Iniciais (se não tiver foto)">
-                <Input
-                  value={row.initials}
-                  maxLength={2}
-                  onChange={(e) => update(i, { initials: e.target.value })}
-                />
-              </Field>
-              <Field label="Duração (ex.: 0:24)">
-                <Input
-                  value={row.durationLabel}
-                  onChange={(e) => update(i, { durationLabel: e.target.value })}
-                />
-              </Field>
-              <Field label="Ordem">
-                <Input
-                  type="number"
-                  value={row.order}
-                  onChange={(e) => update(i, { order: Number(e.target.value) })}
-                />
-              </Field>
-            </div>
-
-            {hasErrors && (
-              <div className="flex items-center gap-2 rounded-xl border border-pink/40 bg-pink/10 px-4 py-2.5 text-[13px] text-pink">
-                <AlertCircle size={15} />
-                Preencha PT e EN em: {rowErrors.join(", ")}.
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Iniciais" hint="Aparecem se não tiver foto">
+                  <Input
+                    value={draft.initials}
+                    maxLength={2}
+                    onChange={(e) => setDraft({ ...draft, initials: e.target.value })}
+                  />
+                </Field>
+                <Field label="Duração" hint="Ex.: 0:24">
+                  <Input
+                    value={draft.durationLabel}
+                    onChange={(e) => setDraft({ ...draft, durationLabel: e.target.value })}
+                  />
+                </Field>
               </div>
-            )}
 
-            <div className="flex gap-3">
-              <PrimaryButton onClick={() => save(row)} disabled={pending}>
-                <Save size={15} /> Salvar
-              </PrimaryButton>
-              <GhostButton onClick={() => remove(row, i)} disabled={pending}>
-                <Trash2 size={15} /> Remover
-              </GhostButton>
+              {error && <ErrorBox>{error}</ErrorBox>}
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={save}
+                  disabled={pending}
+                  className="btn-glow flex-1 justify-center disabled:opacity-50"
+                >
+                  {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {isNew ? "Criar voz" : "Salvar alterações"}
+                </button>
+                <GhostButton onClick={close}>Cancelar</GhostButton>
+              </div>
             </div>
-          </div>
-        );
-      })}
-
-      <GhostButton onClick={addRow}>
-        <Plus size={16} /> Adicionar voz
-      </GhostButton>
+          </AdminModal>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

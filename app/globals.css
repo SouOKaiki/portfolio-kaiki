@@ -18,7 +18,7 @@ html {
 }
 
 body {
-  background: #050507;
+  background: #0a0a0a;
   color: #f5f4f7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -34,11 +34,11 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
@@ -67,30 +67,30 @@ body {
     @apply animate-gradientShift;
   }
 
-  /* Botão primário com glow */
+  /* Botão primário com glow (mesmo estilo do site da Tokaira) */
   .btn-glow {
-    @apply relative inline-flex items-center gap-3 rounded-full bg-brand-gradient
-           px-8 py-4 font-semibold text-white shadow-glow
-           transition-all duration-500 ease-smooth;
-  }
-  .btn-glow::after {
-    content: "";
-    @apply absolute inset-0 -z-10 rounded-full bg-brand-gradient opacity-60
-           blur-xl transition-all duration-500 ease-smooth;
+    @apply relative inline-flex items-center gap-2 rounded-md bg-brand-gradient
+           px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-white
+           transition-all duration-200;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 8px 32px rgba(253, 7, 87, 0.35),
+      0 0 60px rgba(141, 80, 254, 0.25);
   }
   .btn-glow:hover {
-    @apply -translate-y-[3px] shadow-glow-lg;
-  }
-  .btn-glow:hover::after {
-    @apply opacity-90;
+    @apply -translate-y-0.5;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      0 12px 40px rgba(253, 7, 87, 0.45),
+      0 0 80px rgba(141, 80, 254, 0.35);
   }
 
-  /* Botão fantasma de vidro */
+  /* Botão secundário de vidro (mesmo estilo do site da Tokaira) */
   .btn-ghost {
-    @apply inline-flex items-center gap-2.5 rounded-full border border-line-strong
-           bg-glass px-7 py-4 font-medium text-body backdrop-blur-md
-           transition-all duration-300 ease-smooth hover:-translate-y-0.5
-           hover:border-dim hover:bg-glass-strong;
+    @apply inline-flex items-center gap-2 rounded-md border border-white/[0.08]
+           bg-white/[0.04] px-5 py-3 text-[13px] font-semibold uppercase
+           tracking-[0.08em] text-body transition-colors duration-200
+           hover:bg-white/[0.08];
   }
 
   /* Cartão de vidro */

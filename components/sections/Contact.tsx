@@ -13,15 +13,15 @@ export function Contact({ content }: { content: SiteContent }) {
       <Reveal>
         <div
           id="contato"
-          className="relative overflow-hidden rounded-[32px] border border-line-strong bg-gradient-to-br from-pink/[0.12] to-purple/[0.12] px-[50px] py-[70px] text-center backdrop-blur-xl"
+          className="relative overflow-hidden rounded-xl border border-line-strong bg-gradient-to-br from-pink/[0.12] to-purple/[0.12] px-[50px] py-[70px] text-center backdrop-blur-xl"
         >
           {/* Glow superior */}
           <span className="pointer-events-none absolute -top-[150px] left-1/2 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-purple opacity-30 blur-[130px]" />
 
-          <h2 className="relative mb-[18px] whitespace-pre-line font-display text-[clamp(2rem,5vw,3.4rem)] font-bold leading-tight tracking-[-1px]">
+          <h2 className="relative mb-[18px] whitespace-pre-line font-display text-[clamp(2rem,5vw,3.2rem)] font-semibold uppercase leading-[1.05] tracking-[-0.01em]">
             {contact.headline}
           </h2>
-          <p className="relative mx-auto mb-9 max-w-[480px] text-[1.1rem] font-light text-dim">
+          <p className="relative mx-auto mb-9 max-w-[480px] text-[15px] leading-relaxed text-dim md:text-[16px]">
             {contact.text}
           </p>
           <a href={`mailto:${contact.email}`} className="btn-glow relative">

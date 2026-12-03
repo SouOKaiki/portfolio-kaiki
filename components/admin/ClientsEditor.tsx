@@ -1,89 +1,157 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { Plus, Trash2, Save } from "lucide-react";
-import { Field, Input, PrimaryButton, GhostButton } from "@/components/admin/Form";
-import { saveClient, deleteClient } from "@/app/admin/actions";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence } from "framer-motion";
+import { Plus, Pencil, Trash2, Loader2, BadgeCheck } from "lucide-react";
+import { Field, Input, GhostButton } from "@/components/admin/Form";
+import { AdminModal } from "@/components/admin/Modal";
+import { SortableList, ListRow } from "@/components/admin/SortableList";
+import { PageHeader, AdminCard, IconButton, ErrorBox } from "@/components/admin/ui";
+import { saveClient, deleteClient, reorderItems } from "@/app/admin/actions";
 import type { RawClient } from "@/lib/types";
 
-type Row = RawClient & { _new?: boolean };
-
-export function ClientsEditor({ initial }: { initial: RawClient[] }) {
-  const [rows, setRows] = useState<Row[]>(initial);
+export function ClientsManager({ initial }: { initial: RawClient[] }) {
+  const router = useRouter();
+  const [items, setItems] = useState(initial);
+  const [draft, setDraft] = useState<RawClient | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  function update(i: number, patch: Partial<Row>) {
-    const next = [...rows];
-    next[i] = { ...next[i], ...patch };
-    setRows(next);
+  useEffect(() => setItems(initial), [initial]);
+
+  const isNew = draft !== null && !draft.id;
+
+  function close() {
+    setDraft(null);
+    setError(null);
   }
 
-  function addRow() {
-    setRows([
-      ...rows,
-      { id: `new-${Date.now()}`, name: "", order: rows.length + 1, _new: true },
-    ]);
-  }
-
-  function save(row: Row) {
+  function handleReorder(ids: string[]) {
+    const map = new Map(items.map((i) => [i.id, i]));
+    setItems(ids.map((id) => map.get(id)!).filter(Boolean));
     start(async () => {
-      await saveClient({
-        id: row._new ? undefined : row.id,
-        name: row.name,
-        logo_url: row.logoUrl ?? null,
-        sort_order: row.order,
-      });
+      const r = await reorderItems("clients", ids);
+      if (!r.ok) {
+        alert("Erro ao salvar a ordem: " + r.error);
+        router.refresh();
+      }
     });
   }
 
-  function remove(row: Row, i: number) {
-    if (row._new) {
-      setRows(rows.filter((_, idx) => idx !== i));
+  function save() {
+    if (!draft) return;
+    if (!draft.name.trim()) {
+      setError("Preencha o nome do cliente.");
       return;
     }
-    if (!confirm(`Remover "${row.name}"?`)) return;
+    setError(null);
     start(async () => {
-      await deleteClient(row.id);
-      setRows(rows.filter((_, idx) => idx !== i));
+      try {
+        await saveClient({
+          id: draft.id || undefined,
+          name: draft.name.trim(),
+          logo_url: draft.logoUrl ?? null,
+          sort_order: draft.order,
+        });
+        close();
+        router.refresh();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Erro ao salvar.");
+      }
+    });
+  }
+
+  function remove(item: RawClient) {
+    if (!confirm(`Remover "${item.name}"?`)) return;
+    start(async () => {
+      try {
+        await deleteClient(item.id);
+        router.refresh();
+      } catch (e) {
+        alert(e instanceof Error ? e.message : "Erro ao remover.");
+      }
     });
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      {rows.map((row, i) => (
-        <div
-          key={row.id}
-          className="glass-card flex flex-wrap items-end gap-4 p-4"
-        >
-          <div className="flex-1 min-w-[180px]">
-            <Field label="Nome do cliente">
-              <Input
-                value={row.name}
-                onChange={(e) => update(i, { name: e.target.value })}
-              />
-            </Field>
-          </div>
-          <div className="w-24">
-            <Field label="Ordem">
-              <Input
-                type="number"
-                value={row.order}
-                onChange={(e) => update(i, { order: Number(e.target.value) })}
-              />
-            </Field>
-          </div>
-          <PrimaryButton onClick={() => save(row)} disabled={pending}>
-            <Save size={15} /> Salvar
-          </PrimaryButton>
-          <GhostButton onClick={() => remove(row, i)} disabled={pending}>
-            <Trash2 size={15} />
-          </GhostButton>
-        </div>
-      ))}
+    <div className="max-w-5xl">
+      <PageHeader
+        title="Clientes"
+        description="Nomes que aparecem no carrossel do site."
+        action={
+          <button
+            type="button"
+            onClick={() => setDraft({ id: "", name: "", order: items.length + 1 })}
+            className="btn-glow"
+          >
+            <Plus className="h-4 w-4" /> Novo cliente
+          </button>
+        }
+      />
 
-      <GhostButton onClick={addRow}>
-        <Plus size={16} /> Adicionar cliente
-      </GhostButton>
+      {items.length === 0 ? (
+        <AdminCard className="py-12 text-center">
+          <p className="text-sm text-dim">
+            Nenhum cliente ainda. Clique em &quot;Novo cliente&quot; para começar.
+          </p>
+        </AdminCard>
+      ) : (
+        <>
+          <p className="mb-3 text-xs text-dim">
+            Arraste pelo ícone ⠿ para reordenar. A ordem é salva automaticamente.
+          </p>
+          <SortableList
+            items={items}
+            onReorder={handleReorder}
+            renderItem={(item) => (
+              <ListRow>
+                <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-md border border-line bg-white/[0.04] text-dim">
+                  <BadgeCheck className="h-5 w-5" />
+                </div>
+                <p className="min-w-0 flex-1 truncate text-sm font-medium">{item.name}</p>
+                <IconButton onClick={() => setDraft(item)} aria-label="Editar">
+                  <Pencil className="h-4 w-4" />
+                </IconButton>
+                <IconButton danger onClick={() => remove(item)} disabled={pending} aria-label="Remover">
+                  <Trash2 className="h-4 w-4" />
+                </IconButton>
+              </ListRow>
+            )}
+          />
+        </>
+      )}
+
+      <AnimatePresence>
+        {draft && (
+          <AdminModal onClose={close} title={isNew ? "Novo cliente" : "Editar cliente"}>
+            <div className="space-y-4">
+              <Field label="Nome do cliente">
+                <Input
+                  value={draft.name}
+                  autoFocus
+                  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                />
+              </Field>
+
+              {error && <ErrorBox>{error}</ErrorBox>}
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={save}
+                  disabled={pending}
+                  className="btn-glow flex-1 justify-center disabled:opacity-50"
+                >
+                  {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {isNew ? "Criar cliente" : "Salvar alterações"}
+                </button>
+                <GhostButton onClick={close}>Cancelar</GhostButton>
+              </div>
+            </div>
+          </AdminModal>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
