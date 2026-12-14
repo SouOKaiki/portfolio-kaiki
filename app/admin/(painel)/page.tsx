@@ -6,7 +6,7 @@ import { getRawPortfolio, getRawVoices, getRawClients } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
 const SHORTCUTS = [
-  { href: "/admin/conteudo", icon: FileText, label: "Conteúdo do site", desc: "Foto, títulos, números e contato" },
+  { href: "/admin/conteudo", icon: FileText, label: "Conteúdo do site", desc: "Demo, números e contato" },
   { href: "/admin/portfolio", icon: Film, label: "Gerenciar portfólio", desc: "Trabalhos e vídeos" },
   { href: "/admin/vozes", icon: Mic2, label: "Gerenciar vozes", desc: "Registros e áudios" },
   { href: "/admin/clientes", icon: Building2, label: "Gerenciar clientes", desc: "Nomes do carrossel" },
@@ -25,9 +25,11 @@ export default async function AdminDashboard() {
         title="Dashboard"
         description="Visão geral do conteúdo do site."
         action={
+          <div className="flex flex-wrap gap-2">
+          <a href="/admin/visual" className="btn-primary">Editar visual</a>
           <Link href="/" target="_blank" className="btn-ghost">
             Ver site <ExternalLink className="h-4 w-4" />
-          </Link>
+          </Link></div>
         }
       />
 

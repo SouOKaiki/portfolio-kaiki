@@ -21,7 +21,7 @@ import { pick } from "./localize";
 
 export const rawSiteContent: RawSiteContent = {
   hero: {
-    name: "Tokaira",
+    name: "Kaiki Augusto",
     photoUrl: "/me.jpg",
     titleLead: { pt: "Vamos dar vida", en: "Let's bring your" },
     titleHighlight: { pt: "projeto?", en: "project to life?" },
@@ -30,11 +30,11 @@ export const rawSiteContent: RawSiteContent = {
       en: "I'm a professional voice actor. I bring to life characters in games, animation, anime and anything you need.",
     },
     primaryCtaLabel: { pt: "Meu registro de voz", en: "My voice reel" },
-    reelUrl: "",
+    reelUrl: "https://crgkabaqcgjhfkqasepe.supabase.co/storage/v1/object/public/media/1779918632388-r67kb40hrch.flac",
   },
   stats: [
     { value: "120+", label: { pt: "Projetos entregues", en: "Projects delivered" } },
-    { value: "8 anos", label: { pt: "Na cabine", en: "In the booth" } },
+    { value: "5 anos", label: { pt: "Na cabine", en: "In the booth" } },
     { value: "40+", label: { pt: "Personagens", en: "Characters" } },
   ],
   contact: {
@@ -46,11 +46,11 @@ export const rawSiteContent: RawSiteContent = {
       pt: "Me conta o que você precisa. Respondo rápido e mando um orçamento sem enrolação.",
       en: "Tell me what you need. I reply fast and send a straightforward quote.",
     },
-    email: "ola@tokaira.studio",
-    phone: "+55 (43) 90000-0000",
+    email: "kaidingreis@gmail.com",
+    phone: "+55 43 9187-3106",
     location: "Londrina · PR",
     socials: [
-      { platform: "instagram", url: "https://instagram.com/kaikikkkj" },
+      { platform: "instagram", url: "https://instagram.com/souokaiki" },
       { platform: "youtube", url: "https://youtube.com/MANGAK1" },
       { platform: "linkedin", url: "https://linkedin.com/" },
     ],
@@ -59,96 +59,327 @@ export const rawSiteContent: RawSiteContent = {
 
 export const rawPortfolio: RawPortfolioItem[] = [
   {
-    id: "1",
-    title: { pt: "Kaze no Senshi", en: "Kaze no Senshi" },
-    category: "Anime",
-    role: { pt: "Protagonista · Dublagem PT-BR", en: "Lead · PT-BR dubbing" },
-    videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    posterGradient: "linear-gradient(135deg,#3a0a2a,#7a1145)",
-    order: 1,
-  },
-  {
-    id: "2",
-    title: { pt: "Neon Drift", en: "Neon Drift" },
-    category: "Games",
-    role: {
-      pt: "Vilão principal · Performance capture",
-      en: "Main villain · Performance capture",
+    "id": "backup-0",
+    "title": {
+      "pt": "Patas da Pureza",
+      "en": "Paws of Purity"
     },
-    videoUrl: "https://vimeo.com/76979871",
-    posterGradient: "linear-gradient(135deg,#1a0a3a,#4a1a8a)",
-    order: 2,
+    "role": {
+      "pt": "Mylo",
+      "en": "Mylo"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=isk2kWKeQBA",
+    "posterUrl": "/showcase/poster0.webp",
+    "posterGradient": "",
+    "order": 0
   },
   {
-    id: "3",
-    title: { pt: "Pequenos Mundos", en: "Little Worlds" },
-    category: "Animação",
-    role: { pt: "Múltiplos personagens", en: "Multiple characters" },
-    posterGradient: "linear-gradient(135deg,#2a0a1a,#8a1145)",
-    order: 3,
+    "id": "backup-1",
+    "title": {
+      "pt": "Paus & Pedras",
+      "en": "Sticks & Stones II"
+    },
+    "role": {
+      "pt": "Lampert",
+      "en": "Lampert"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=9w4exFg9HE4",
+    "posterUrl": "/showcase/poster1.webp",
+    "posterGradient": "",
+    "order": 1
   },
   {
-    id: "4",
-    title: { pt: "Hollow Signal", en: "Hollow Signal" },
-    category: "Indie",
-    role: { pt: "Narrador · Jogo indie", en: "Narrator · Indie game" },
-    videoUrl: "https://drive.google.com/file/d/EXEMPLO/view",
-    posterGradient: "linear-gradient(135deg,#0a2a3a,#11638a)",
-    order: 4,
+    "id": "backup-2",
+    "title": {
+      "pt": "Patrick Foxy",
+      "en": "Patrick Foxy"
+    },
+    "role": {
+      "pt": "Vozes adicionais",
+      "en": "Additional voices"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=3MVE6yledLg",
+    "posterUrl": "/showcase/poster2.webp",
+    "posterGradient": "",
+    "order": 2
   },
+  {
+    "id": "backup-3",
+    "title": {
+      "pt": "Electro Andes",
+      "en": "Electro Andes"
+    },
+    "role": {
+      "pt": "Pietro",
+      "en": "Pietro"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=KNNUhFe1i-0",
+    "posterUrl": "/showcase/poster3.webp",
+    "posterGradient": "",
+    "order": 3
+  },
+  {
+    "id": "backup-4",
+    "title": {
+      "pt": "Plastic Crunch",
+      "en": "Plastic Crunch"
+    },
+    "role": {
+      "pt": "Vozes adicionais",
+      "en": "Additional voices"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=fR13wdqqtPo",
+    "posterUrl": "/showcase/poster4.webp",
+    "posterGradient": "",
+    "order": 4
+  },
+  {
+    "id": "backup-5",
+    "title": {
+      "pt": "Apukunapa Kutimuynin",
+      "en": "Apukunapa Kutimuynin"
+    },
+    "role": {
+      "pt": "Illapa",
+      "en": "Illapa"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=C5O305mfkUA",
+    "posterUrl": "/showcase/poster5.webp",
+    "posterGradient": "",
+    "order": 5
+  },
+  {
+    "id": "backup-6",
+    "title": {
+      "pt": "LOKI: NVR",
+      "en": "LOKI: NVR"
+    },
+    "role": {
+      "pt": "Stephany",
+      "en": "Stephany"
+    },
+    "category": "Animação",
+    "videoUrl": "",
+    "posterUrl": "/showcase/poster6.webp",
+    "posterGradient": "",
+    "order": 6
+  },
+  {
+    "id": "backup-7",
+    "title": {
+      "pt": "Feathers and Fur",
+      "en": "Feathers and Fur"
+    },
+    "role": {
+      "pt": "Samuel",
+      "en": "Samuel"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=SfSsmAlcvhw",
+    "posterUrl": "/showcase/poster7.webp",
+    "posterGradient": "",
+    "order": 7
+  },
+  {
+    "id": "backup-8",
+    "title": {
+      "pt": "大星 DAISING",
+      "en": "大星 DAISING"
+    },
+    "role": {
+      "pt": "Voz adicional",
+      "en": "Additional voice"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=3OXbHHsIpwE",
+    "posterUrl": "/showcase/poster8.webp",
+    "posterGradient": "",
+    "order": 8
+  },
+  {
+    "id": "backup-9",
+    "title": {
+      "pt": "Realidade X",
+      "en": "Realidade X"
+    },
+    "role": {
+      "pt": "Dake · Voz original",
+      "en": "Dake · Original voice"
+    },
+    "category": "Animação",
+    "videoUrl": "https://www.youtube.com/watch?v=0TFTpD_Cmsk",
+    "posterUrl": "/showcase/poster9.webp",
+    "posterGradient": "",
+    "order": 9
+  },
+  {
+    "id": "backup-10",
+    "title": {
+      "pt": "REDGHOST",
+      "en": "REDGHOST"
+    },
+    "role": {
+      "pt": "Vozes adicionais",
+      "en": "Additional voices"
+    },
+    "category": "Comercial",
+    "videoUrl": "https://www.instagram.com/reel/DU_-jSlEeGe/",
+    "posterUrl": "/showcase/poster10.webp",
+    "posterGradient": "",
+    "order": 10
+  },
+  {
+    "id": "backup-11",
+    "title": {
+      "pt": "Cadentes",
+      "en": "Cadentes"
+    },
+    "role": {
+      "pt": "Spencer · Voz original",
+      "en": "Spencer · Original voice"
+    },
+    "category": "Comercial",
+    "videoUrl": "https://www.instagram.com/reel/DZDNaUyp9JB/",
+    "posterUrl": "/showcase/poster11.webp",
+    "posterGradient": "",
+    "order": 11
+  }
 ];
-
 export const rawVoices: RawVoiceSample[] = [
   {
-    id: "1",
-    character: { pt: "Tom de Criança", en: "Child voice" },
-    specialty: { pt: "Energético · Determinado", en: "Energetic · Determined" },
-    avatarGradient: "linear-gradient(135deg,#fd0757,#8d50fe)",
-    initials: "H",
-    durationLabel: "0:24",
-    order: 1,
+    "id": "backup-0",
+    "character": {
+      "pt": "Voz de criança",
+      "en": "Child voice"
+    },
+    "specialty": {
+      "pt": "Energia e determinação",
+      "en": "Energetic and determined"
+    },
+    "durationLabel": "0:16",
+    "audioUrl": "https://crgkabaqcgjhfkqasepe.supabase.co/storage/v1/object/public/media/1780011352983-ewum1fjgnh.flac",
+    "avatarGradient": "",
+    "initials": "",
+    "order": 0
   },
   {
-    id: "2",
-    character: { pt: "Tom Natural", en: "Natural voice" },
-    specialty: { pt: "Grave · Ameaçador", en: "Deep · Menacing" },
-    avatarGradient: "linear-gradient(135deg,#8d50fe,#5a1aff)",
-    initials: "V",
-    durationLabel: "0:31",
-    order: 2,
+    "id": "backup-1",
+    "character": {
+      "pt": "Voz natural",
+      "en": "Natural voice"
+    },
+    "specialty": {
+      "pt": "Jovem e comercial",
+      "en": "Young and conversational"
+    },
+    "durationLabel": "0:13",
+    "audioUrl": "https://crgkabaqcgjhfkqasepe.supabase.co/storage/v1/object/public/media/1779938572130-lbfu88dg92.flac",
+    "avatarGradient": "",
+    "initials": "",
+    "order": 1
   },
   {
-    id: "3",
-    character: { pt: "Narração", en: "Narration" },
-    specialty: { pt: "Imersivo · Comercial", en: "Immersive · Commercial" },
-    avatarGradient: "linear-gradient(135deg,#ffde59,#fd0757)",
-    initials: "N",
-    durationLabel: "0:42",
-    order: 3,
+    "id": "backup-2",
+    "character": {
+      "pt": "Voz grave",
+      "en": "Deep voice"
+    },
+    "specialty": {
+      "pt": "Tom sombrio e imersivo",
+      "en": "Dark and immersive"
+    },
+    "durationLabel": "0:24",
+    "audioUrl": "https://crgkabaqcgjhfkqasepe.supabase.co/storage/v1/object/public/media/1779938577278-0ugxtvkidtkj.flac",
+    "avatarGradient": "",
+    "initials": "",
+    "order": 2
   },
   {
-    id: "4",
-    character: { pt: "Tom Grave", en: "Deep voice" },
-    specialty: { pt: "Expressivo · Versátil", en: "Expressive · Versatile" },
-    avatarGradient: "linear-gradient(135deg,#5a1aff,#8d50fe)",
-    initials: "C",
-    durationLabel: "0:19",
-    order: 4,
-  },
+    "id": "backup-3",
+    "character": {
+      "pt": "Vozes caricatas",
+      "en": "Cartoon voices"
+    },
+    "specialty": {
+      "pt": "Expressão e humor",
+      "en": "Expressive and playful"
+    },
+    "durationLabel": "0:28",
+    "audioUrl": "https://crgkabaqcgjhfkqasepe.supabase.co/storage/v1/object/public/media/1779938595141-ge3eqjdtjou.flac",
+    "avatarGradient": "",
+    "initials": "",
+    "order": 3
+  }
 ];
-
 export const rawClients: RawClient[] = [
-  { id: "1", name: "Frenchis Animinis", order: 1 },
-  { id: "2", name: "KariKari", order: 2 },
-  { id: "3", name: "DramaBox", order: 3 },
-  { id: "4", name: "ShortMax", order: 4 },
-  { id: "5", name: "FreeReels", order: 5 },
-  { id: "6", name: "Realidade X", order: 6 },
-  { id: "7", name: "Melolo", order: 7 },
-  { id: "8", name: "NetShort", order: 8 },
+  {
+    "id": "backup-0",
+    "name": "KariKari",
+    "order": 0
+  },
+  {
+    "id": "backup-1",
+    "name": "Frenchis Animinis",
+    "order": 1
+  },
+  {
+    "id": "backup-2",
+    "name": "Studio MoonMoon",
+    "order": 2
+  },
+  {
+    "id": "backup-3",
+    "name": "Melolo",
+    "order": 3
+  },
+  {
+    "id": "backup-4",
+    "name": "DramaBox",
+    "order": 4
+  },
+  {
+    "id": "backup-5",
+    "name": "FreeReels",
+    "order": 5
+  },
+  {
+    "id": "backup-6",
+    "name": "DramaWave",
+    "order": 6
+  },
+  {
+    "id": "backup-7",
+    "name": "NetShort",
+    "order": 7
+  },
+  {
+    "id": "backup-8",
+    "name": "ShortMax",
+    "order": 8
+  },
+  {
+    "id": "backup-9",
+    "name": "RebelTaxi",
+    "order": 9
+  },
+  {
+    "id": "backup-10",
+    "name": "Ninakami",
+    "order": 10
+  },
+  {
+    "id": "backup-11",
+    "name": "Bellolandia",
+    "order": 11
+  }
 ];
 
-// Serviços são traduzidos pelo dicionário i18n no próprio componente.
 export const services: Service[] = [
   { id: "1", title: "", description: "", icon: "film", order: 1 },
   { id: "2", title: "", description: "", icon: "gamepad", order: 2 },
@@ -253,7 +484,7 @@ export async function getPortfolio(lang: Lang): Promise<PortfolioItem[]> {
       .from("portfolio_items")
       .select("*")
       .order("sort_order", { ascending: true });
-    const rows = data?.length ? data.map(mapRawPortfolio) : rawPortfolio;
+    const rows = data ? data.map(mapRawPortfolio) : rawPortfolio;
     return rows.map((r) => resolvePortfolio(r, lang));
   } catch {
     return rawPortfolio.map((r) => resolvePortfolio(r, lang));
@@ -268,7 +499,7 @@ export async function getVoiceSamples(lang: Lang): Promise<VoiceSample[]> {
       .from("voice_samples")
       .select("*")
       .order("sort_order", { ascending: true });
-    const rows = data?.length ? data.map(mapRawVoice) : rawVoices;
+    const rows = data ? data.map(mapRawVoice) : rawVoices;
     return rows.map((r) => resolveVoice(r, lang));
   } catch {
     return rawVoices.map((r) => resolveVoice(r, lang));
@@ -283,7 +514,7 @@ export async function getClients(): Promise<Client[]> {
       .from("clients")
       .select("*")
       .order("sort_order", { ascending: true });
-    const rows = data?.length ? data.map(mapRawClient) : rawClients;
+    const rows = data ? data.map(mapRawClient) : rawClients;
     return rows.map(resolveClient);
   } catch {
     return rawClients.map(resolveClient);
@@ -326,7 +557,7 @@ export async function getRawPortfolio(): Promise<RawPortfolioItem[]> {
       .from("portfolio_items")
       .select("*")
       .order("sort_order", { ascending: true });
-    return data?.length ? data.map(mapRawPortfolio) : rawPortfolio;
+    return data ? data.map(mapRawPortfolio) : rawPortfolio;
   } catch {
     return rawPortfolio;
   }
@@ -340,7 +571,7 @@ export async function getRawVoices(): Promise<RawVoiceSample[]> {
       .from("voice_samples")
       .select("*")
       .order("sort_order", { ascending: true });
-    return data?.length ? data.map(mapRawVoice) : rawVoices;
+    return data ? data.map(mapRawVoice) : rawVoices;
   } catch {
     return rawVoices;
   }
@@ -354,7 +585,7 @@ export async function getRawClients(): Promise<RawClient[]> {
       .from("clients")
       .select("*")
       .order("sort_order", { ascending: true });
-    return data?.length ? data.map(mapRawClient) : rawClients;
+    return data ? data.map(mapRawClient) : rawClients;
   } catch {
     return rawClients;
   }

@@ -10,6 +10,7 @@ import {
   Building2,
   LogOut,
   ExternalLink,
+  SlidersHorizontal,
 } from "lucide-react";
 import { logout } from "@/app/admin/auth-actions";
 import { cn } from "@/lib/utils";
@@ -63,6 +64,7 @@ export function AdminSidebar({ userEmail }: { userEmail: string }) {
         </div>
 
         <nav className="flex-1 space-y-1">
+          <a href="/admin/visual" className="flex items-center gap-3 rounded-lg bg-pink/10 px-3 py-2.5 text-sm text-pink hover:bg-pink/20"><SlidersHorizontal className="h-4 w-4" />Editar visual</a>
           {NAV.map((item) => {
             const Icon = item.icon;
             const active = isActive(pathname, item.href);
@@ -117,6 +119,7 @@ export function AdminSidebar({ userEmail }: { userEmail: string }) {
           </form>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3">
+          <a href="/admin/visual" className="whitespace-nowrap rounded-lg bg-pink/10 px-3 py-2 text-xs text-pink">Editar visual</a>
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (

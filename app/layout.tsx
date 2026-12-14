@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sora, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { LANG_COOKIE } from "@/lib/i18n/LanguageProvider";
@@ -8,28 +8,17 @@ import { ColorBends } from "@/components/ui/ColorBends";
 import type { Lang } from "@/lib/i18n/dict";
 import "./globals.css";
 
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
+const sora = localFont({src:"../public/showcase/sora.woff2",variable:"--font-display",weight:"300 800",display:"swap"});
+const manrope = localFont({src:"../public/showcase/manrope.woff2",variable:"--font-body",weight:"300 800",display:"swap"});
 
 export const metadata: Metadata = {
-  title: "Kaiki Augusto | Dublagem & Voice Acting",
+  title: "Kaiki Augusto | Dublador",
   description:
-    "Dublador e voice actor especializado em animação e games. Dou voz às suas histórias.",
+    "Dublador especializado em animação e games. Dou voz às suas histórias.",
   openGraph: {
-    title: "Kaiki Augusto | Dublagem & Voice Acting",
+    title: "Kaiki Augusto | Dublador",
     description:
-      "Dublador e voice actor especializado em animação e games.",
+      "Dublador especializado em animação e games.",
     type: "website",
   },
 };

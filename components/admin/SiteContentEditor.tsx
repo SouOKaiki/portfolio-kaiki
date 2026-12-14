@@ -30,10 +30,6 @@ export function SiteContentEditor({ initial }: { initial: RawSiteContent }) {
   function save() {
     // Reúne todos os campos bilíngues e exige PT + EN em cada um.
     const missing = findMissing([
-      { label: "Título (parte fixa)", value: hero.titleLead },
-      { label: "Título (destaque)", value: hero.titleHighlight },
-      { label: "Descrição", value: hero.subtitle },
-      { label: "Botão de registro de voz", value: hero.primaryCtaLabel },
       ...stats.map((s, i) => ({ label: `Rótulo do número ${i + 1}`, value: s.label })),
       { label: "Título de contato", value: contact.headline },
       { label: "Texto de contato", value: contact.text },
@@ -47,7 +43,7 @@ export function SiteContentEditor({ initial }: { initial: RawSiteContent }) {
     setError(null);
     start(async () => {
       try {
-        await saveSiteContent({ hero, stats, contact });
+        await saveSiteContent({ hero: {reelUrl: hero.reelUrl}, stats, contact });
         setSaved(true);
         setTimeout(() => setSaved(false), 2500);
       } catch (e) {
@@ -110,7 +106,7 @@ export function SiteContentEditor({ initial }: { initial: RawSiteContent }) {
               value={hero.reelUrl}
               onUploaded={(url) => setHero({ ...hero, reelUrl: url })}
             />
-            <Field label="Link do registro" hint="YouTube/Vimeo, ou use o envio">
+            <Field label="Link do registro" hint="Arquivo de áudio HTTPS, ou use o envio">
               <Input
                 value={hero.reelUrl}
                 onChange={(e) => setHero({ ...hero, reelUrl: e.target.value })}
@@ -184,7 +180,7 @@ export function SiteContentEditor({ initial }: { initial: RawSiteContent }) {
                 onChange={(e) => setContact({ ...contact, location: e.target.value })}
               />
             </Field>
-            {contact.socials.map((soc, i) => (
+            {contact.socials.map((soc, i) => soc.platform !== "instagram" && (
               <Field key={soc.platform} label={`Link ${soc.platform}`}>
                 <Input
                   value={soc.url}

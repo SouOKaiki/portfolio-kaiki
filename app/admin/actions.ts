@@ -8,7 +8,10 @@ import type { Localized } from "@/lib/types";
 // O RLS no banco garante que só um usuário logado consegue gravar.
 
 async function db() {
-  return createClient();
+  const client = await createClient();
+  const { data: { user }, error } = await client.auth.getUser();
+  if (error || !user) throw new Error("Faça login para editar o portfólio.");
+  return client;
 }
 
 function refresh() {
@@ -63,12 +66,14 @@ export async function saveSiteContent(payload: {
   contact?: Record<string, unknown>;
 }) {
   const supabase = await db();
-  const patch: Record<string, unknown> = { id: 1, updated_at: new Date().toISOString() };
-  if (payload.hero) patch.hero = payload.hero;
-  if (payload.stats) patch.stats = payload.stats;
-  if (payload.contact) patch.contact = payload.contact;
-
-  const { error } = await supabase.from("site_content").upsert(patch);
+  const {data:current,error:readError} = await supabase.from("site_content").select("hero,updated_at").eq("id",1).single();
+  if (readError || !current) throw new Error("Não foi possível carregar o site.");
+  const patch: Record<string, unknown> = {updated_at:new Date().toISOString()};
+  if(typeof payload.hero?.reelUrl==="string") patch.hero={...current.hero,reelUrl:payload.hero.reelUrl};
+  if(payload.stats)patch.stats=payload.stats;
+  if(payload.contact)patch.contact=payload.contact;
+  const { data, error } = await supabase.from("site_content").update(patch).eq("id",1).eq("updated_at",current.updated_at).select("id").maybeSingle();
+  if (!error && !data) throw new Error("O site mudou em outra aba. Recarregue e tente novamente.");
   if (error) throw new Error(error.message);
   refresh();
 }
