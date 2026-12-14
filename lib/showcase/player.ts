@@ -228,7 +228,6 @@ function language(next){
  en=next==='en';
  document.cookie='tokaira_lang='+(en?'en':'pt')+'; path=/; max-age=31536000; SameSite=Lax';
  document.documentElement.lang=en?'en':'pt-BR';
- document.title=config.name+' — '+say('Dublador','Brazilian voice actor');
  bilingual.forEach(([node,pt,eng])=>node.textContent=say(pt,eng));
  labels.forEach(([node,pt,eng])=>node.setAttribute('aria-label',say(pt,eng)));
  renderProfile();
@@ -297,7 +296,7 @@ function renderProfile(){
  $$('[data-name]').forEach(n=>n.textContent=name);
  $$('.logo').forEach(n=>n.setAttribute('aria-label',name));
  $('.job').textContent=picked(config.job);$('.job').hidden=!picked(config.job).trim();
- document.title=name+' — '+say('Dublador','Brazilian voice actor');
+ document.title=name;
  $('#portraitImage').alt='Avatar de '+name;$('#cardPic').alt=name;
  const photo=config.photo||defaultPhoto;
  for(const img of [$('#portraitImage'),$('#thumb')])if(img&&img.getAttribute('src')!==photo)img.setAttribute('src',photo);

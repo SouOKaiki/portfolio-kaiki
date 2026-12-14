@@ -20,7 +20,7 @@ function card(item:RawPortfolioItem,i:number) {
   const ad=item.category==='Comercial'||link.includes('instagram.com/');
   const picture=poster?'<img loading="'+(i<4?'eager':'lazy')+'" src="'+e(poster)+'" alt="">':'<span class="fallback">'+t(item.title)+'</span>';
   return '<'+tag+' '+attr+' class="project" data-type="'+(ad?'ad':'animation')+'"'+
-    label((link?'Assistir a ':'Ver crédito de ')+pick(item.title,'pt')+' — '+pick(item.role,'pt'),(link?'Watch ':'View credit for ')+pick(item.title,'en')+' — '+pick(item.role,'en'))+'>'+
+    label((link?'Assistir a ':'Ver crédito de ')+pick(item.title,'pt')+', '+pick(item.role,'pt'),(link?'Watch ':'View credit for ')+pick(item.title,'en')+', '+pick(item.role,'en'))+'>'+
     '<span class="poster">'+picture+'<span class="watch">'+icon(link?(ad?'up':'play'):'more')+'</span></span>'+
     '<span class="caption"><b>'+t(item.title)+'</b>'+t(item.role)+'</span></'+tag+'>';
 }
@@ -63,7 +63,7 @@ export async function portfolioResponse(editing=false) {
   const name=e(initial.name);
   const parts:Record<string,string>={
     meta:editing?'<meta name="robots" content="noindex,nofollow">':
-      '<meta property="og:type" content="website"><meta property="og:title" content="'+name+' — Dublador"><meta property="og:description" content="Ouça minhas vozes e conheça meus trabalhos em dublagem."><link rel="canonical" href="https://www.souokaiki.com/">',
+      '<meta property="og:type" content="website"><meta property="og:title" content="'+name+'"><meta property="og:description" content="Ouça minhas vozes e conheça meus trabalhos em dublagem."><link rel="canonical" href="https://www.souokaiki.com/">',
     css:editing?'<style>'+panelCSS+'</style>':'',
     name,ig:e(initial.ig),avatar:e(initial.photo||'/showcase/avatar.webp'),photo:e(initial.card||'/showcase/polaroid.webp'),
     edge:initial.edge,shape:initial.shape,layout:initial.layout,job:e(initial.job.pt),intro:intro(initial),

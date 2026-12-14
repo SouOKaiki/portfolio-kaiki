@@ -12,11 +12,11 @@ const sora = localFont({src:"../public/showcase/sora.woff2",variable:"--font-dis
 const manrope = localFont({src:"../public/showcase/manrope.woff2",variable:"--font-body",weight:"300 800",display:"swap"});
 
 export const metadata: Metadata = {
-  title: "Kaiki Augusto | Dublador",
+  title: "Kaiki Augusto",
   description:
     "Dublador especializado em animação e games. Dou voz às suas histórias.",
   openGraph: {
-    title: "Kaiki Augusto | Dublador",
+    title: "Kaiki Augusto",
     description:
       "Dublador especializado em animação e games.",
     type: "website",
