@@ -5,7 +5,6 @@ export const shell = String.raw`<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0911">
 @@meta@@
-<meta name="description" content="@@name@@. Dublagem brasileira para animações, animes e games. Ouça as amostras de voz e conheça meus trabalhos.">
 <title>@@name@@</title>
 <link rel="icon" type="image/png" href="/showcase/mic.png">
 <link rel="preload" as="font" type="font/woff2" href="/showcase/sora.woff2" crossorigin>

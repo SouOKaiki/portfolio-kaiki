@@ -61,9 +61,22 @@ export async function portfolioResponse(editing=false) {
   const reel:RawVoiceSample={id:'reel',character:{pt:'Demo de voz',en:'Voice reel'},specialty:{pt:'',en:''},audioUrl:web(row.hero.reelUrl)||rawSiteContent.hero.reelUrl,initials:'',avatarGradient:'',order:0,durationLabel:'0:33'};
   const active=voices.filter(v=>web(v.audioUrl)&&web(v.audioUrl)!==reel.audioUrl);
   const name=e(initial.name);
+  const siteUrl='https://www.souokaiki.com/';
+  const shareImage=siteUrl+'showcase/kaiki-coroa.jpg';
   const parts:Record<string,string>={
-    meta:editing?'<meta name="robots" content="noindex,nofollow">':
-      '<meta property="og:type" content="website"><meta property="og:title" content="'+name+'"><meta property="og:description" content="Ouça minhas vozes e conheça meus trabalhos em dublagem."><link rel="canonical" href="https://www.souokaiki.com/">',
+    meta:editing?'<meta name="robots" content="noindex,nofollow">':`<link rel="canonical" href="${siteUrl}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${siteUrl}">
+<meta property="og:title" content="${name}">
+<meta property="og:image" content="${shareImage}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ilustração de ${name} com coroa">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${name}">
+<meta name="twitter:image" content="${shareImage}">
+<meta name="twitter:image:alt" content="Ilustração de ${name} com coroa">`,
     css:editing?'<style>'+panelCSS+'</style>':'',
     name,ig:e(initial.ig),avatar:e(initial.photo||'/showcase/avatar.webp'),photo:e(initial.card||'/showcase/polaroid.webp'),
     edge:initial.edge,shape:initial.shape,layout:initial.layout,job:e(initial.job.pt),intro:intro(initial),
